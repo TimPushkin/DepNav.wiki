@@ -21,7 +21,7 @@ can be arbitrary, `$FLOOR_NUM` starts from 1, `$ZOOM_LEVEL`, `$ROW` and
 The easiest way to obtain such pyramids is to use
 [`tools/create_tiles.sh`](https://github.com/TimPushkin/DepNav/blob/main/tools/create_tiles.sh) —
 the usage instructions are written inside the file, on Windows you will need WSL
-to run it. The script will generate a pyramid for each floor, you need ti place
+to run it. The script will generate a pyramid for each floor, you need to place
 them in the assets directory as specified above (e.g.
 `app/src/main/assets/tiles/test-map/floor1/$ZOOM_LEVEL/$ROW/$COLUMN.webp`).
 
