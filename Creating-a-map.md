@@ -56,5 +56,7 @@ To add a map to the database:
     - Without this the database will not update automatically on devices which
       already have DepNav installed.
 3. Re-build DepNav.
-    - Besides the database, a new database schema will be generated — it should be
-      included in version control.
+    - Besides the database, a new database schema will be generated in
+      [`app/schemas`](https://github.com/TimPushkin/DepNav/tree/main/app/schemas) —
+      it should be included in version control
+
