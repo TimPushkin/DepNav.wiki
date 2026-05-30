@@ -35,34 +35,26 @@ hyphens replaced with underscores (e.g. `logo_test_map`) and be of type
 
 ## Step 3: add your map to app's database
 
-SQLite database
-[`app/src/main/assets/maps.db`](https://github.com/TimPushkin/DepNav/blob/main/app/src/main/assets/maps.db)
-describes all maps available to the app. Although you can modify the database
-directly it may be easier to write a JSON file describing your map and then use
-a script to insert this data into the database for you:
+DepNav uses an SQLite database to store map descriptions. It is auto-generated
+during build from the latest database schema (also auto-generated, from code)
+and map descriptions in JSON format.
 
-1. Create a JSON file and fill it in accordance with
-   [`data/map-info-schema.json`](https://github.com/TimPushkin/DepNav/blob/main/data/map-info-schema.json).
+To add a map to the database:
+
+1. Create a JSON file in
+   [`app/maps/infos`](https://github.com/TimPushkin/DepNav/tree/main/app/maps/infos)
+   and fill it in accordance with
+   [`app/maps/map-info-schema.json`](https://github.com/TimPushkin/DepNav/blob/main/app/maps/map-info-schema.json).
     - The schema provides descriptions for each field you need to fill, you can
       [configure Android Studio](https://www.jetbrains.com/help/idea/json.html#ws_json_schema_add_custom)
       to help you follow the schema
-    - JSONs in
-      [`data/jsons`](https://github.com/TimPushkin/DepNav/tree/main/data/jsons)
-      can serve as examples
+    - Existing JSONs can serve as examples
     - Internal map name you specify in the JSON must be `$MAP_NAME` you used in
       the previous steps (`test-map` in the examples above)
-2. Run
-   [`tools/create_map_db.py`](https://github.com/TimPushkin/DepNav/blob/main/tools/create_map_db.py)
-   providing it with the path to the database and to your JSON.
-    - Use `--help` to see the usage instructions
-    - **Important note**: DepNav copies the database from the assets and updates
-      that copy only when the version of the database in the assets increases —
-      this means that in order to update the database of an already installed
-      app you need to either clear the app's storage (in your device's settings)
-      or increase the database version (via the corresponding parameter of
-      `create_map_db.py` AND in the app's code
-      [here](https://github.com/TimPushkin/DepNav/blob/f8cd5080223e4b117199a3d737cfee3aa5d59f51/app/src/main/java/ru/spbu/depnav/data/db/AppDatabase.kt#L36)).
-
-If you have created a new database place it at
-[`app/src/main/assets/maps.db`](https://github.com/TimPushkin/DepNav/blob/main/app/src/main/assets/maps.db)
-overwriting the old one.
+2. Increment
+   [database version](https://github.com/TimPushkin/DepNav/blob/c4d57e03d3db5d99f170362e4e645c162138df1b/app/src/main/java/ru/spbu/depnav/data/db/AppDatabase.kt#L36).
+    - Without this the database will not update automatically on devices which
+      already have DepNav installed.
+3. Re-build DepNav.
+    - Besides the database, a new database schema will be generated — it should be
+      included in version control.
